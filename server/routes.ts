@@ -1,6 +1,13 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { z } from "zod";
 import { storage } from "./storage";
+
+// Query parameter validation schemas
+const getModelsQuerySchema = z.object({
+  nation: z.enum(["domestic", "import"]),
+  month: z.string().regex(/^\d{4}-\d{2}$/, "Invalid month format"),
+});
 
 export async function registerRoutes(
   httpServer: Server,
@@ -20,17 +27,16 @@ export async function registerRoutes(
   // Get rising models by nation and month
   app.get("/api/models", async (req, res) => {
     try {
-      const nation = req.query.nation as "domestic" | "import";
-      const month = req.query.month as string;
-
-      if (!nation || !["domestic", "import"].includes(nation)) {
-        return res.status(400).json({ error: "Invalid nation parameter" });
+      const parseResult = getModelsQuerySchema.safeParse(req.query);
+      
+      if (!parseResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid query parameters",
+          details: parseResult.error.flatten().fieldErrors 
+        });
       }
 
-      if (!month || !/^\d{4}-\d{2}$/.test(month)) {
-        return res.status(400).json({ error: "Invalid month parameter" });
-      }
-
+      const { nation, month } = parseResult.data;
       const models = await storage.getRisingModels(nation, month);
       res.json({ models });
     } catch (error) {

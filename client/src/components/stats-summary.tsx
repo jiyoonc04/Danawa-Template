@@ -66,7 +66,7 @@ export function StatsSummary({ models, nation, month }: StatsSummaryProps) {
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {stats.map((stat) => (
-          <Card key={stat.label} className="border-0 shadow-sm">
+          <Card key={stat.label} className="border-0 shadow-sm" data-testid={`card-stat-${stat.label}`}>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
                 <div
@@ -75,8 +75,8 @@ export function StatsSummary({ models, nation, month }: StatsSummaryProps) {
                   <stat.icon className={`h-5 w-5 ${stat.color}`} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">{stat.label}</p>
-                  <p className="font-semibold text-base truncate" title={stat.value}>
+                  <p className="text-xs text-muted-foreground" data-testid={`text-stat-label-${stat.label}`}>{stat.label}</p>
+                  <p className="font-semibold text-base truncate" title={stat.value} data-testid={`text-stat-value-${stat.label}`}>
                     {stat.value}
                     {stat.unit && (
                       <span className="text-sm font-normal text-muted-foreground ml-0.5">

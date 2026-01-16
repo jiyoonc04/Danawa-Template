@@ -51,16 +51,16 @@ export function RisingModelCard({ model, rank }: RisingModelCardProps) {
           {/* Model Info */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs text-muted-foreground font-medium">
+              <span className="text-xs text-muted-foreground font-medium" data-testid={`text-brand-${model.id}`}>
                 {model.brandName}
               </span>
               {isNewEntry && (
-                <Badge variant="secondary" className="text-xs px-1.5 py-0">
+                <Badge variant="secondary" className="text-xs px-1.5 py-0" data-testid={`badge-new-${model.id}`}>
                   신규
                 </Badge>
               )}
             </div>
-            <h3 className="font-semibold text-base truncate mt-0.5" title={model.modelName}>
+            <h3 className="font-semibold text-base truncate mt-0.5" title={model.modelName} data-testid={`text-model-name-${model.id}`}>
               {model.modelName}
             </h3>
 
@@ -69,7 +69,7 @@ export function RisingModelCard({ model, rank }: RisingModelCardProps) {
               {/* Sales Volume */}
               <div className="space-y-0.5">
                 <p className="text-xs text-muted-foreground">판매량</p>
-                <p className="font-semibold text-sm tabular-nums">
+                <p className="font-semibold text-sm tabular-nums" data-testid={`text-sales-${model.id}`}>
                   {formatNumber(model.sales)}대
                 </p>
               </div>
@@ -91,6 +91,7 @@ export function RisingModelCard({ model, rank }: RisingModelCardProps) {
                         ? "text-red-600 dark:text-red-500"
                         : ""
                     }`}
+                    data-testid={`text-mom-abs-${model.id}`}
                   >
                     {model.momAbs > 0 ? "+" : ""}
                     {formatNumber(model.momAbs)}
@@ -109,6 +110,7 @@ export function RisingModelCard({ model, rank }: RisingModelCardProps) {
                       ? "text-red-600 dark:text-red-500"
                       : ""
                   }`}
+                  data-testid={`text-mom-pct-${model.id}`}
                 >
                   {formatPercent(model.momPct)}
                 </p>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, RefreshCw } from "lucide-react";
 import { Header } from "@/components/header";
@@ -36,9 +36,11 @@ export default function Dashboard() {
   });
 
   // Set initial month when data loads
-  if (monthsData && !filters.month) {
-    setFilters((prev) => ({ ...prev, month: monthsData.latest }));
-  }
+  useEffect(() => {
+    if (monthsData && !filters.month) {
+      setFilters((prev) => ({ ...prev, month: monthsData.latest }));
+    }
+  }, [monthsData, filters.month]);
 
   // Fetch rising models
   const {

@@ -32,7 +32,7 @@ export function FilterControls({
     <div className="space-y-6">
       {/* Month Selector */}
       <div className="space-y-2">
-        <Label className="text-sm font-medium">기준 월</Label>
+        <Label className="text-sm font-medium" data-testid="label-month">기준 월</Label>
         <Select
           value={filters.month}
           onValueChange={(value) =>
@@ -57,7 +57,7 @@ export function FilterControls({
 
       {/* Nation Toggle */}
       <div className="space-y-2">
-        <Label className="text-sm font-medium">차량 구분</Label>
+        <Label className="text-sm font-medium" data-testid="label-nation">차량 구분</Label>
         <div className="flex gap-2">
           <Button
             variant={filters.nation === "domestic" ? "default" : "outline"}
@@ -89,7 +89,7 @@ export function FilterControls({
       {/* Minimum Sales Slider */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <Label className="text-sm font-medium">최소 판매량</Label>
+          <Label className="text-sm font-medium" data-testid="label-min-sales">최소 판매량</Label>
           <span className="text-sm text-muted-foreground tabular-nums">
             {filters.minSales.toLocaleString("ko-KR")}대 이상
           </span>
@@ -114,8 +114,8 @@ export function FilterControls({
       {/* Exclude New Entries Toggle */}
       <div className="flex items-center justify-between">
         <div className="space-y-0.5">
-          <Label className="text-sm font-medium">신규 진입 제외</Label>
-          <p className="text-xs text-muted-foreground">
+          <Label className="text-sm font-medium" data-testid="label-exclude-new">신규 진입 제외</Label>
+          <p className="text-xs text-muted-foreground" data-testid="text-exclude-new-desc">
             전월 판매 기록이 없는 모델 제외
           </p>
         </div>
