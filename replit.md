@@ -53,6 +53,14 @@ The `shared/` directory contains TypeScript types and Zod schemas used by both f
 - Production: esbuild bundles server code, Vite builds client to `dist/public/`
 - Custom build script in `script/build.ts` handles both builds
 
+### Netlify Deployment
+- **Configuration**: `netlify.toml` in project root
+- **Build Command**: `npx tsx script/build-netlify.ts`
+- **Publish Directory**: `dist/public`
+- **Serverless Functions**: `netlify/functions/api.ts` wraps Express routes using `serverless-http`
+- **API Routing**: `/api/*` redirects to `/.netlify/functions/api/:splat`
+- **SPA Routing**: `/*` redirects to `/index.html` for client-side routing
+
 ## External Dependencies
 
 ### Database
